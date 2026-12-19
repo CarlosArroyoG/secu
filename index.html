@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuela Secundaria Técnica Nº 4</title>
+<meta name="description" content="Talleres, avisos, trámites y contacto de la Escuela Secundaria Técnica Nº 4, secundaria pública con turnos matutino y vespertino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f5f7fa; --hoja:#fff; --realce:#e9edf3;
+  --tinta:#0f2544; --texto2:#465269; --tenue:#626e83;
+  --linea:rgb(15 37 68/.14); --guinda:#7a1c32; --guinda-osc:#621427;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --curva:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/24px "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--guinda);outline-offset:2px}
+::selection{background:var(--guinda);color:#fff}
+[hidden]{display:none!important}
+.marco{max-width:1280px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0;border-top:1px solid var(--linea)}
+.hoja{background:var(--hoja)}
+.enlace{color:var(--guinda);font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+.enlace:hover{text-decoration-thickness:2px}
+.boton{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:1px solid transparent;border-radius:8px;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .15s var(--curva),border-color .15s var(--curva)}
+.boton.uno{background:var(--guinda);color:#fff}.boton.uno:hover{background:var(--guinda-osc)}
+.boton.dos{background:var(--hoja);border-color:var(--linea)}.boton.dos:hover{background:var(--realce)}
+.boton.chico{height:40px;padding:0 16px;font-size:15px}
+
+/* Cota: la medida sobre cada título cuenta algo real de la sección */
+.titulo{display:inline-block;max-width:100%}
+.titulo h2{font-size:40px;line-height:44px;letter-spacing:-.02em}
+.cota{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:400 13px/16px var(--mono);color:var(--guinda);white-space:nowrap}
+.cota::before,.cota::after{content:"";flex:1;min-width:24px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
+.cota::before{border-left:1px solid}.cota::after{border-right:1px solid}
+.intro{margin-top:16px;max-width:60ch;color:var(--texto2);font-size:17px;line-height:28px}
+
+/* Encabezado */
+.barra{background:var(--tinta);color:#d5dce8;font-size:13px;line-height:20px}
+.barra .marco{display:flex;justify-content:space-between;gap:24px;padding-block:8px}
+.barra a{text-underline-offset:4px;text-decoration:none}.barra a:hover{color:#fff;text-decoration:underline}
+.barra div div{display:flex;gap:24px}
+.cab{position:sticky;top:0;z-index:10;background:var(--papel);border-bottom:1px solid var(--linea)}
+.cab .marco{display:flex;align-items:center;justify-content:space-between;height:72px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:17px;line-height:20px}
+.marca small{display:block;font-weight:400;font-size:13px;color:var(--texto2)}
+.escudo{width:44px;height:44px;flex:none}
+.nav{display:flex;align-items:center;gap:4px;font-size:15px}
+.nav a:not(.boton){padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--texto2);transition:background-color .15s var(--curva),color .15s var(--curva)}
+.nav a:not(.boton):hover{background:var(--realce);color:var(--tinta)}
+.nav .boton{margin-left:8px}
+.menu{display:none}
+
+/* Portada */
+.portada .marco:first-child{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-block:64px}
+.portada h1{font-size:56px;line-height:60px;letter-spacing:-.03em}
+.portada p{margin-top:24px;font-size:18px;line-height:28px;color:var(--texto2);max-width:44ch}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.lamina{margin:0;background:var(--hoja);border:1px solid var(--linea);padding:12px}
+.lamina>div{border:1.5px solid var(--tinta)}
+.plano{display:block;width:100%;height:auto;padding:8px}
+.cota-txt{font:400 15px var(--mono);fill:var(--guinda)}
+.cajetin{display:grid;grid-template-columns:2fr 1fr 1fr;border-top:1.5px solid var(--tinta);font-size:14px;line-height:20px}
+.cajetin div{padding:8px 12px}.cajetin div+div{border-left:1px solid var(--tinta)}
+.cajetin dt{font-size:12px;line-height:16px;color:var(--tenue)}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea)}
+.datos div{padding:24px 32px 32px}.datos div:first-child{padding-left:0}.datos div+div{border-left:1px solid var(--linea)}
+.datos dt{font-weight:600}.datos dd{margin-top:4px;font-size:15px;color:var(--texto2);font-variant-numeric:tabular-nums}
+
+/* Nosotros */
+.dos-col{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:96px;margin-top:56px}
+.dos-col h3,.ideario h3{font-size:22px;line-height:28px}
+.prosa p{margin-top:16px;max-width:66ch;color:var(--texto2);line-height:26px}
+.pilares li{padding:12px 0;border-bottom:1px solid var(--linea)}
+.pilares ul{margin-top:12px}
+.ideario{display:grid;grid-template-columns:5fr 4fr 2fr;gap:48px;margin-top:64px;padding-top:32px;border-top:1.5px solid var(--tinta)}
+.ideario p,.ideario ul{margin-top:12px;color:var(--texto2);line-height:26px}
+
+/* Filtros */
+.fila{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px 48px}
+.filtros{display:flex;flex-wrap:wrap;gap:4px}
+.filtros button{height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--texto2);font-size:15px;cursor:pointer;transition:background-color .15s var(--curva),color .15s var(--curva)}
+.filtros button:hover{background:var(--realce);color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:#fff}
+
+/* Talleres */
+.talleres{margin-top:40px;border-top:1.5px solid var(--tinta)}
+.taller{display:grid;grid-template-columns:4fr 5fr 4fr;gap:48px;padding:28px 0;border-bottom:1px solid var(--linea)}
+.taller h3{font-size:24px;line-height:28px;letter-spacing:-.01em}
+.taller p{color:var(--texto2)}
+.taller ul{font-size:15px}
+.taller ul li{padding-left:16px;position:relative}
+.taller ul li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:1px;background:var(--guinda)}
+
+/* Avisos */
+.tablero{display:grid;grid-template-columns:7fr 5fr;gap:1px;margin-top:40px;background:var(--linea);border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+.aviso{display:flex;flex-direction:column;padding:32px;background:var(--papel)}
+.aviso:nth-child(4n+2),.aviso:nth-child(4n+3){background:var(--hoja)}
+.aviso .tipo{font-size:14px;line-height:20px;color:var(--guinda);font-weight:500}
+.aviso h3{margin-top:8px;font-size:22px;line-height:28px}
+.aviso p{margin:12px 0 24px;max-width:56ch;color:var(--texto2)}
+.aviso footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:auto;font-size:14px;line-height:20px;color:var(--tenue)}
+.tablero.filtrado{grid-template-columns:1fr}
+
+/* Trámites */
+.tramites{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;align-items:start}
+.lista{border-top:1.5px solid var(--tinta)}
+details{border-bottom:1px solid var(--linea)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:18px;line-height:24px}
+summary:hover h3{color:var(--guinda)}
+summary p{margin-top:4px;font-size:15px;line-height:20px;color:var(--texto2)}
+summary svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--texto2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s var(--curva)}
+details[open] summary svg{transform:rotate(180deg)}
+.detalle{padding:0 48px 28px 0;color:var(--texto2)}
+.detalle ul{margin-top:12px;list-style:disc;padding-left:20px}
+.detalle li{padding:4px 0}.detalle li::marker{color:var(--guinda)}
+.detalle strong{font-weight:500;color:var(--tinta)}
+
+/* Contacto */
+.contacto{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;margin-top:56px;align-items:start}
+.ficha{border-top:1.5px solid var(--tinta)}
+.ficha>div{padding:20px 0;border-bottom:1px solid var(--linea)}
+.ficha dt{font-weight:600}.ficha dd{margin-top:4px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.horas{display:flex;justify-content:space-between;max-width:280px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px;background:var(--hoja);border:1px solid var(--linea);border-radius:12px}
+form .todo{grid-column:1/-1}
+form h3{font-size:22px;line-height:28px}
+form .todo>p{margin-top:4px;color:var(--texto2);font-size:15px}
+label{display:block;margin-bottom:8px;font-size:15px;line-height:20px;font-weight:500}
+label span{font-weight:400;color:var(--tenue)}
+input,select,textarea{width:100%;height:44px;padding:0 12px;background:var(--hoja);border:1px solid #8a94a6;border-radius:8px}
+textarea{height:128px;padding:12px;resize:vertical;display:block}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--tinta);outline-offset:0;border-color:var(--tinta)}
+[aria-invalid=true]{border-color:#b42318}
+#respuesta{padding:12px 16px;border-radius:8px;background:var(--realce);font-size:15px}
+#respuesta.error{background:#fdecea;color:#8c1d13}
+
+/* Pie */
+.pie{background:var(--tinta);color:#b9c4d6;font-size:15px}
+.pie .marco{padding-block:64px 32px}
+.pie-col{display:grid;grid-template-columns:4fr 2fr 3fr 4fr;gap:48px}
+.pie h2{font-size:15px;line-height:24px;color:#fff;margin-bottom:12px}
+.pie li{padding:4px 0}
+.pie a{text-decoration:none}.pie a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.pie button{margin-top:12px;padding:4px 0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pie :focus-visible,.barra :focus-visible{outline-color:#fff}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid rgb(255 255 255/.16);font-size:14px}
+dialog{max-width:560px;width:calc(100% - 32px);padding:32px;border:0;border-radius:16px;color:var(--tinta);box-shadow:0 8px 24px rgb(0 0 0/.12)}
+dialog::backdrop{background:rgb(15 37 68/.6)}
+dialog h2{font-size:24px;line-height:28px}
+dialog p{margin:16px 0;color:var(--texto2)}
+
+@media(max-width:1080px){
+  .portada .marco:first-child,.dos-col,.tramites,.contacto{grid-template-columns:minmax(0,1fr);gap:48px}
+  .taller{grid-template-columns:1fr 1fr;gap:16px 48px}.taller h3{grid-column:1/-1}
+  .ideario{grid-template-columns:1fr 1fr}
+  .pie-col{grid-template-columns:1fr 1fr}
+  .menu{display:block;height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:8px;background:var(--hoja);font-size:15px;font-weight:500;cursor:pointer}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:var(--papel);border-bottom:1px solid var(--linea);font-size:16px}
+  .nav.abierto{display:flex}
+  .nav a:not(.boton){padding:12px}.nav .boton{margin:8px 0 0;height:48px}
+}
+@media(max-width:680px){
+  .marco{padding:0 20px}
+  .sec{padding:64px 0}
+  .barra .marco>span{display:none}.barra div div{flex:1;justify-content:space-between}
+  .portada .marco:first-child{padding-block:48px}
+  .portada h1{font-size:38px;line-height:42px;letter-spacing:-.02em}
+  .titulo h2{font-size:32px;line-height:36px}
+  .acciones .boton{width:100%}
+  .cota-txt{font-size:25px}.plano{padding:4px}
+  .cajetin{grid-template-columns:1fr 1fr}.cajetin div:first-child{grid-column:1/-1;border-bottom:1px solid var(--tinta)}.cajetin div:nth-child(2){border-left:0}
+  .datos,.ideario,.taller,.tablero,form,.pie-col{grid-template-columns:minmax(0,1fr)}
+  .datos div,.datos div:first-child{padding:20px 0}.datos div+div{border-left:0;border-top:1px solid var(--linea)}
+  .ideario,.pie-col{gap:32px}
+  .filtros button{height:44px}
+  .aviso,form{padding:24px 20px}.detalle{padding-right:0}
+  input,select{height:48px}form .boton{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Barra superior: correo y Facebook -->
+<div class="barra"><div class="marco">
+  <span>Educación secundaria técnica pública, SEP</span>
+  <div><a href="mailto:contacto@sectec4.edu.mx">contacto@sectec4.edu.mx</a><a href="https://www.facebook.com/p/Secundaria-T%C3%A9cnica-N%C2%BA-4-61577157337315/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+</div></div>
+
+<header class="cab"><div class="marco">
+  <a class="marca" href="#inicio"><svg class="escudo" viewBox="70 60 360 360" aria-hidden="true"><path d="M238.1 88.5 L242.2 64.2 L257.8 64.2 L261.9 88.5 L277.7 90.5 L287.9 68.1 L303.1 72.2 L300.7 96.7 L315.4 102.8 L331.1 83.8 L344.7 91.6 L336.1 114.7 L348.7 124.4 L368.8 110.1 L379.9 121.2 L365.6 141.3 L375.3 153.9 L398.4 145.3 L406.2 158.9 L387.2 174.6 L393.3 189.3 L417.8 186.9 L421.9 202.1 L399.5 212.3 L401.5 228.1 L425.8 232.2 L425.8 247.8 L401.5 251.9 L399.5 267.7 L421.9 277.9 L417.8 293.1 L393.3 290.7 L387.2 305.4 L406.2 321.1 L398.4 334.7 L375.3 326.1 L365.6 338.7 L379.9 358.8 L368.8 369.9 L348.7 355.6 L336.1 365.3 L344.7 388.4 L331.1 396.2 L315.4 377.2 L300.7 383.3 L303.1 407.8 L287.9 411.9 L277.7 389.5 L261.9 391.5 L257.8 415.8 L242.2 415.8 L238.1 391.5 L222.3 389.5 L212.1 411.9 L196.9 407.8 L199.3 383.3 L184.6 377.2 L168.9 396.2 L155.3 388.4 L163.9 365.3 L151.3 355.6 L131.2 369.9 L120.1 358.8 L134.4 338.7 L124.7 326.1 L101.6 334.7 L93.8 321.1 L112.8 305.4 L106.7 290.7 L82.2 293.1 L78.1 277.9 L100.5 267.7 L98.5 251.9 L74.2 247.8 L74.2 232.2 L98.5 228.1 L100.5 212.3 L78.1 202.1 L82.2 186.9 L106.7 189.3 L112.8 174.6 L93.8 158.9 L101.6 145.3 L124.7 153.9 L134.4 141.3 L120.1 121.2 L131.2 110.1 L151.3 124.4 L163.9 114.7 L155.3 91.6 L168.9 83.8 L184.6 102.8 L199.3 96.7 L196.9 72.2 L212.1 68.1 L222.3 90.5Z" fill="#0f2544"/><circle cx="250" cy="240" r="126" fill="#7a1c32"/><g transform="translate(250 240)"><path d="M0 10C-22 -6 -56 -6 -82 4V62C-56 52 -22 54 0 72Z" fill="#fff"/><path d="M0 10C22 -6 56 -6 82 4V62C56 52 22 54 0 72Z" fill="#fff"/><path d="M0 12V70" stroke="#7a1c32" stroke-width="6"/><path d="M0 -92C-26 -62 -28 -34 0 -14C28 -34 26 -62 0 -92Z" fill="#c59b27"/></g></svg><span>Secundaria Técnica Nº 4<small>Ciencia, tecnología y humanismo</small></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#nosotros">Nosotros</a><a href="#talleres">Talleres</a><a href="#avisos">Avisos</a><a href="#tramites">Trámites</a>
+    <a class="boton uno chico" href="#contacto">Contacto</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="marco">
+    <div>
+      <h1>Secundaria pública con seis talleres para aprender un oficio</h1>
+      <p>En la Escuela Secundaria Técnica Nº 4, cada estudiante cursa las materias de secundaria y un taller tecnológico durante los tres grados.</p>
+      <div class="acciones"><a class="boton uno" href="#talleres">Ver los talleres</a><a class="boton dos" href="#tramites">Requisitos de inscripción</a></div>
+    </div>
+    <figure class="lamina"><div>
+      <svg class="plano" viewBox="0 0 680 500" role="img" aria-labelledby="plano-t"><title id="plano-t">Lámina técnica del escudo: un engrane de 24 dientes con un libro abierto y una antorcha. La mitad izquierda está terminada a color y la derecha está trazada como plano, junto a su vista lateral.</title>
+<defs><clipPath id="izq"><path d="M0 0H250V500H0Z"/></clipPath><clipPath id="der"><path d="M250 0H680V500H250Z"/></clipPath>
+<pattern id="achurado" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#0f2544" stroke-width="1" opacity=".5"/></pattern></defs>
+<g clip-path="url(#izq)"><path d="M238.1 88.5 L242.2 64.2 L257.8 64.2 L261.9 88.5 L277.7 90.5 L287.9 68.1 L303.1 72.2 L300.7 96.7 L315.4 102.8 L331.1 83.8 L344.7 91.6 L336.1 114.7 L348.7 124.4 L368.8 110.1 L379.9 121.2 L365.6 141.3 L375.3 153.9 L398.4 145.3 L406.2 158.9 L387.2 174.6 L393.3 189.3 L417.8 186.9 L421.9 202.1 L399.5 212.3 L401.5 228.1 L425.8 232.2 L425.8 247.8 L401.5 251.9 L399.5 267.7 L421.9 277.9 L417.8 293.1 L393.3 290.7 L387.2 305.4 L406.2 321.1 L398.4 334.7 L375.3 326.1 L365.6 338.7 L379.9 358.8 L368.8 369.9 L348.7 355.6 L336.1 365.3 L344.7 388.4 L331.1 396.2 L315.4 377.2 L300.7 383.3 L303.1 407.8 L287.9 411.9 L277.7 389.5 L261.9 391.5 L257.8 415.8 L242.2 415.8 L238.1 391.5 L222.3 389.5 L212.1 411.9 L196.9 407.8 L199.3 383.3 L184.6 377.2 L168.9 396.2 L155.3 388.4 L163.9 365.3 L151.3 355.6 L131.2 369.9 L120.1 358.8 L134.4 338.7 L124.7 326.1 L101.6 334.7 L93.8 321.1 L112.8 305.4 L106.7 290.7 L82.2 293.1 L78.1 277.9 L100.5 267.7 L98.5 251.9 L74.2 247.8 L74.2 232.2 L98.5 228.1 L100.5 212.3 L78.1 202.1 L82.2 186.9 L106.7 189.3 L112.8 174.6 L93.8 158.9 L101.6 145.3 L124.7 153.9 L134.4 141.3 L120.1 121.2 L131.2 110.1 L151.3 124.4 L163.9 114.7 L155.3 91.6 L168.9 83.8 L184.6 102.8 L199.3 96.7 L196.9 72.2 L212.1 68.1 L222.3 90.5Z" fill="#0f2544"/><circle cx="250" cy="240" r="122" fill="#7a1c32"/><circle cx="250" cy="240" r="122" fill="none" stroke="#fff" stroke-width="4"/>
+<g transform="translate(250 240)"><path d="M0 10C-22 -6 -56 -6 -82 4V62C-56 52 -22 54 0 72Z" fill="#fff"/><path d="M0 -92C-26 -62 -28 -34 0 -14C28 -34 26 -62 0 -92Z" fill="#c59b27"/><g transform="scale(-1 1)" fill="none" stroke="#7a1c32" stroke-width="2" opacity=".55"><path d="M14 22C30 12 50 11 68 15"/><path d="M14 34C30 24 50 23 68 27"/><path d="M14 46C30 36 50 35 68 39"/></g></g></g>
+<g clip-path="url(#der)" fill="none" stroke="#0f2544" stroke-width="2"><path d="M238.1 88.5 L242.2 64.2 L257.8 64.2 L261.9 88.5 L277.7 90.5 L287.9 68.1 L303.1 72.2 L300.7 96.7 L315.4 102.8 L331.1 83.8 L344.7 91.6 L336.1 114.7 L348.7 124.4 L368.8 110.1 L379.9 121.2 L365.6 141.3 L375.3 153.9 L398.4 145.3 L406.2 158.9 L387.2 174.6 L393.3 189.3 L417.8 186.9 L421.9 202.1 L399.5 212.3 L401.5 228.1 L425.8 232.2 L425.8 247.8 L401.5 251.9 L399.5 267.7 L421.9 277.9 L417.8 293.1 L393.3 290.7 L387.2 305.4 L406.2 321.1 L398.4 334.7 L375.3 326.1 L365.6 338.7 L379.9 358.8 L368.8 369.9 L348.7 355.6 L336.1 365.3 L344.7 388.4 L331.1 396.2 L315.4 377.2 L300.7 383.3 L303.1 407.8 L287.9 411.9 L277.7 389.5 L261.9 391.5 L257.8 415.8 L242.2 415.8 L238.1 391.5 L222.3 389.5 L212.1 411.9 L196.9 407.8 L199.3 383.3 L184.6 377.2 L168.9 396.2 L155.3 388.4 L163.9 365.3 L151.3 355.6 L131.2 369.9 L120.1 358.8 L134.4 338.7 L124.7 326.1 L101.6 334.7 L93.8 321.1 L112.8 305.4 L106.7 290.7 L82.2 293.1 L78.1 277.9 L100.5 267.7 L98.5 251.9 L74.2 247.8 L74.2 232.2 L98.5 228.1 L100.5 212.3 L78.1 202.1 L82.2 186.9 L106.7 189.3 L112.8 174.6 L93.8 158.9 L101.6 145.3 L124.7 153.9 L134.4 141.3 L120.1 121.2 L131.2 110.1 L151.3 124.4 L163.9 114.7 L155.3 91.6 L168.9 83.8 L184.6 102.8 L199.3 96.7 L196.9 72.2 L212.1 68.1 L222.3 90.5Z"/><path d="M250 102A138 138 0 0 1 250 378V362A122 122 0 0 0 250 118Z" fill="url(#achurado)" stroke-width="1.5"/>
+<g transform="translate(250 240)"><path d="M0 10C22 -6 56 -6 82 4V62C56 52 22 54 0 72Z"/><path d="M0 -92C-26 -62 -28 -34 0 -14C28 -34 26 -62 0 -92Z"/><g stroke-width="1.2"><path d="M14 22C30 12 50 11 68 15"/><path d="M14 34C30 24 50 23 68 27"/><path d="M14 46C30 36 50 35 68 39"/></g></g></g>
+<g fill="none" stroke="#0f2544" stroke-width="2"><path d="M520 64h64v352h-64Z"/><g stroke-width="1" opacity=".7"><path d="M520 64.2h64"/><path d="M520 68.1h64"/><path d="M520 72.2h64"/><path d="M520 83.8h64"/><path d="M520 91.6h64"/><path d="M520 110.1h64"/><path d="M520 121.2h64"/><path d="M520 145.3h64"/><path d="M520 158.9h64"/><path d="M520 186.9h64"/><path d="M520 202.1h64"/><path d="M520 232.2h64"/><path d="M520 247.8h64"/><path d="M520 277.9h64"/><path d="M520 293.1h64"/><path d="M520 321.1h64"/><path d="M520 334.7h64"/><path d="M520 358.8h64"/><path d="M520 369.9h64"/><path d="M520 388.4h64"/><path d="M520 396.2h64"/><path d="M520 407.8h64"/><path d="M520 411.9h64"/><path d="M520 415.8h64"/></g></g>
+<g fill="none" stroke="#0f2544" stroke-width="1" opacity=".55"><path d="M250 40V440M50 240H612" stroke-dasharray="18 5 3 5"/><path d="M274 64H512M274 416H512" stroke-dasharray="5 5"/></g>
+<g class="cotas" fill="none" stroke="#7a1c32" stroke-width="1.4"><path d="M592 64h44M592 416h44M624 64V416M520 426v38M584 426v38M520 452h64"/>
+<path d="M619 69l10 -10M619 421l10 -10M515 457l10 -10M579 457l10 -10M352 102L392 46H400" stroke-width="1.8"/></g>
+<g class="cota-txt"><text x="406" y="51">24 dientes</text><text transform="translate(652 240) rotate(-90)" text-anchor="middle">Ø 352</text><text x="552.0" y="482" text-anchor="middle">64</text></g></svg>
+      <dl class="cajetin"><div><dt>Pieza</dt><dd>Escudo con engrane, libro y antorcha</dd></div><div><dt>Vistas</dt><dd>Frontal y lateral</dd></div><div><dt>Cotas</dt><dd>Milímetros</dd></div></dl>
+    </div></figure>
+  </div>
+  <div class="marco"><dl class="datos">
+    <div><dt>Dos turnos</dt><dd>Matutino y vespertino</dd></div>
+    <div><dt>Aprendizaje práctico</dt><dd>Informática, administración, diseño e industria</dd></div>
+    <div><dt>Educación pública SEP</dt><dd>Programas oficiales de la Nueva Escuela Mexicana</dd></div>
+  </dl></div>
+</section>
+
+<section class="sec hoja" id="nosotros"><div class="marco">
+  <div class="titulo"><div class="cota">3 grados</div><h2>Nuestra institución</h2></div>
+  <p class="intro">Las secundarias técnicas de México nacieron para vincular el conocimiento científico y humanístico con la cultura tecnológica y el trabajo productivo.</p>
+  <div class="dos-col">
+    <div class="prosa"><h3>Aprender haciendo</h3>
+      <p>A diferencia de otras modalidades, nuestro plan de estudios incluye horas de Educación Tecnológica. Las y los adolescentes exploran herramientas y procesos industriales, administrativos y digitales desde una perspectiva ética, sustentable y creativa.</p>
+      <p>Esa base los prepara para continuar sus estudios en el bachillerato, ya sea tecnológico o general.</p></div>
+    <div class="pilares"><h3>Pilares formativos</h3><ul><li>Pensamiento crítico y científico</li><li>Cultura tecnológica y digital</li><li>Convivencia pacífica e inclusión</li><li>Participación activa de las familias</li></ul></div>
+  </div>
+  <div class="ideario">
+    <div><h3>Misión</h3><p>Brindar una educación secundaria pública de calidad, equitativa e inclusiva, que desarrolle en los estudiantes competencias académicas, socioemocionales y tecnológicas para resolver problemas de su entorno y continuar su trayectoria educativa.</p></div>
+    <div><h3>Visión</h3><p>Ser una institución educativa referente por su nivel académico, la innovación en sus talleres, la formación en valores cívicos y el vínculo con las familias y la comunidad.</p></div>
+    <div><h3>Valores</h3><ul><li>Respeto</li><li>Responsabilidad</li><li>Honestidad</li><li>Solidaridad</li><li>Inclusión</li><li>Disciplina</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="talleres"><div class="marco">
+  <div class="titulo"><div class="cota" aria-live="polite" data-cuenta="taller,talleres">6 talleres</div><h2>Talleres tecnológicos</h2></div>
+  <p class="intro">Cada estudiante cursa una especialidad durante los tres grados.</p>
+  <div class="filtros" data-filtra="talleres" role="group" aria-label="Filtrar talleres por área" style="margin-top:32px">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="tic" aria-pressed="false">Tecnologías e informática</button><button type="button" data-f="admin" aria-pressed="false">Administración</button><button type="button" data-f="industrial" aria-pressed="false">Diseño e industria</button>
+  </div>
+  <ul class="talleres">
+<li class="taller" data-cat="tic"><h3>Informática</h3><p>Programación básica, mantenimiento preventivo de equipos, redes locales y ciudadanía digital</p><ul><li>Programación por bloques y web</li><li>Hardware y software</li><li>Seguridad informática y manejo de datos</li></ul></li>
+<li class="taller" data-cat="admin tic"><h3>Ofimática</h3><p>Documentos, hojas de cálculo, presentaciones y gestión documental con herramientas digitales</p><ul><li>Procesadores de texto y hojas de cálculo</li><li>Comunicación organizacional y archivo</li><li>Trabajo colaborativo en la nube</li></ul></li>
+<li class="taller" data-cat="admin"><h3>Contabilidad</h3><p>Registro de operaciones contables, presupuestos familiares y escolares, y principios de emprendimiento</p><ul><li>Ingresos, egresos y balances</li><li>Educación financiera y ahorro</li><li>Proyectos productivos escolares</li></ul></li>
+<li class="taller" data-cat="industrial"><h3>Diseño arquitectónico e industrial</h3><p>Dibujo geométrico a escala, interpretación de planos, CAD básico y elaboración de maquetas</p><ul><li>Dibujo técnico, acotación y escalas</li><li>Visualización espacial y prototipos</li><li>Diseño sustentable de espacios</li></ul></li>
+<li class="taller" data-cat="industrial"><h3>Electricidad y electrónica</h3><p>Circuitos básicos, medición de magnitudes, normas de seguridad y ensamblaje de proyectos</p><ul><li>Armado y diagnóstico de circuitos</li><li>Seguridad e higiene en instalaciones</li><li>Energías limpias y ahorro energético</li></ul></li>
+<li class="taller" data-cat="industrial tic"><h3>Diseño gráfico</h3><p>Teoría del color, tipografía, ilustración vectorial, composición editorial e identidad visual</p><ul><li>Edición de imagen y vectorización</li><li>Diseño editorial y cartelería</li><li>Comunicación visual</li></ul></li>
+  </ul>
+</div></section>
+
+<section class="sec hoja" id="avisos"><div class="marco">
+  <div class="fila">
+    <div><div class="titulo"><div class="cota" aria-live="polite" data-cuenta="aviso,avisos">4 avisos</div><h2>Avisos y calendario</h2></div>
+    <p class="intro">Fechas importantes, reuniones con familias y actividades cívicas.</p></div>
+    <div class="filtros" data-filtra="avisos" role="group" aria-label="Filtrar avisos">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="academico" aria-pressed="false">Académico</button><button type="button" data-f="inscripciones" aria-pressed="false">Inscripciones</button><button type="button" data-f="eventos" aria-pressed="false">Cívico y deportivo</button>
+    </div>
+  </div>
+  <div class="tablero">
+    <article class="aviso" data-cat="academico"><span class="tipo">Académico, cada trimestre</span><h3>Entrega de boletas de evaluación</h3><p>Madres, padres y tutores pueden asistir en el horario de su turno para firmar y recibir las boletas del periodo.</p><footer><span>1°, 2° y 3° grado</span></footer></article>
+    <article class="aviso" data-cat="inscripciones"><span class="tipo">Inscripciones, nuevo ingreso</span><h3>Preinscripción a primer grado</h3><p>Requisitos para egresados de 6° de primaria que deseen ingresar a la Secundaria Técnica Nº 4.</p><footer><span>Control Escolar</span><a class="enlace" href="#tramites">Ver requisitos</a></footer></article>
+    <article class="aviso" data-cat="academico"><span class="tipo">Comunidad, cada mes</span><h3>Consejo Técnico Escolar</h3><p>La sesión ordinaria se realiza el último viernes de cada mes. Ese día no hay clases para el alumnado.</p><footer><span>Calendario oficial SEP</span></footer></article>
+    <article class="aviso" data-cat="eventos"><span class="tipo">Cívico y deportivo</span><h3>Muestra tecnológica y torneos</h3><p>Demostraciones de los talleres, escolta, banda de guerra y encuentros deportivos con otras secundarias.</p><footer><span>Vida escolar</span><a class="enlace" href="https://www.facebook.com/p/Secundaria-T%C3%A9cnica-N%C2%BA-4-61577157337315/" target="_blank" rel="noopener noreferrer">Ver fotos en Facebook</a></footer></article>
+  </div>
+</div></section>
+
+<section class="sec" id="tramites"><div class="marco tramites">
+  <div><div class="titulo"><div class="cota">4 trámites</div><h2>Trámites y servicios</h2></div>
+  <p class="intro">Documentos y pasos para los trámites más frecuentes en Control Escolar y Trabajo Social.</p></div>
+  <div class="lista">
+    <details name="tramites" open><summary><div><h3>Inscripciones y reinscripciones</h3><p>Documentos para ingresar a 1°, 2° y 3° grado</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="detalle"><strong>Original para cotejo y 2 copias</strong><ul><li>Acta de nacimiento actualizada del alumno(a)</li><li>CURP reciente del alumno(a) y del padre, madre o tutor</li><li>Certificado de primaria para 1er grado, o boletas de grados anteriores para 2° y 3°</li><li>Comprobante de domicilio reciente (agua, luz o teléfono)</li><li>INE vigente del padre, madre o tutor</li><li>4 fotografías tamaño infantil en papel mate, a color o blanco y negro, con camisa o blusa blanca</li><li>Certificado médico de una institución pública de salud</li></ul></div></details>
+    <details name="tramites"><summary><div><h3>Constancias de estudios y credencial</h3><p>Solicitudes en Control Escolar</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="detalle"><p>Las constancias, con o sin calificaciones, sirven para becas, seguro médico o pasaporte. Se piden en la ventanilla de Control Escolar de tu turno.</p><ul><li>Presenta la CURP del alumno(a) y su nombre completo, grado y grupo</li><li>Indica ante qué institución o trámite la usarás</li><li>Entrega estimada: <strong>24 a 48 horas hábiles</strong></li></ul></div></details>
+    <details name="tramites"><summary><div><h3>Becas educativas</h3><p>Orientación sobre becas federales y estatales</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="detalle"><p>Trabajo Social ayuda a las familias a validar la matrícula para los programas federales de becas de educación básica.</p><ul><li>Mantén actualizada la CURP del estudiante en el sistema escolar</li><li>Consulta las convocatorias en nuestros avisos y en Facebook</li><li>Si necesitas constancia de inscripción, pídela con anticipación en Control Escolar</li></ul></div></details>
+    <details name="tramites"><summary><div><h3>Convivencia y reglamento escolar</h3><p>Puntualidad, uniforme, celulares e inasistencias</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="detalle"><ul><li><strong>Puntualidad:</strong> la tolerancia máxima de entrada es de 10 minutos en ambos turnos</li><li><strong>Uniforme:</strong> diario, de educación física, y bata o equipo de seguridad en los talleres</li><li><strong>Celulares:</strong> en el aula solo se usan con fines pedagógicos y autorización del docente</li><li><strong>Inasistencias:</strong> el padre, madre o tutor justifica las faltas por salud dentro de las 48 horas siguientes</li></ul></div></details>
+  </div>
+</div></section>
+
+<section class="sec hoja" id="contacto"><div class="marco">
+  <div class="titulo"><div class="cota">2 turnos</div><h2>Contacto y horarios</h2></div>
+  <p class="intro">Resuelve tus dudas sobre trámites, talleres o actividades escolares.</p>
+  <div class="contacto">
+    <dl class="ficha">
+      <div><dt>Horarios de atención</dt><dd class="horas"><span>Matutino</span><span>7:30 a 13:30</span></dd><dd class="horas"><span>Vespertino</span><span>14:00 a 19:30</span></dd><dd>Lunes a viernes, días hábiles escolares</dd></div>
+      <div><dt>Correo</dt><dd><a class="enlace" href="mailto:contacto@sectec4.edu.mx">contacto@sectec4.edu.mx</a></dd></div>
+      <div><dt>Facebook</dt><dd>Comunicados, ceremonias cívicas y actividades de los talleres</dd><dd><a class="enlace" href="https://www.facebook.com/p/Secundaria-T%C3%A9cnica-N%C2%BA-4-61577157337315/" target="_blank" rel="noopener noreferrer">Abrir la página</a></dd></div>
+      <!-- PENDIENTE: completa los datos reales y quita estas marcas de comentario para mostrarlos.
+      <div><dt>Teléfono</dt><dd><a class="enlace" href="tel:+52XXXXXXXXXX">XXX XXX XXXX</a></dd></div>
+      <div><dt>Dirección</dt><dd>Calle, número, colonia, municipio, estado, C.P.</dd><dd><a class="enlace" href="ENLACE_EXACTO_DE_GOOGLE_MAPS" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a></dd></div>
+      -->
+    </dl>
+    <form id="formulario" novalidate>
+      <div class="todo"><h3>Escríbenos</h3><p>Al terminar, se abrirá tu correo con el mensaje listo para enviar</p></div>
+      <div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+      <div><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo" autocomplete="email" required></div>
+      <div><label for="telefono">Teléfono <span>(opcional)</span></label><input type="tel" id="telefono" name="telefono" autocomplete="tel"></div>
+      <div><label for="asunto">Área de atención</label><select id="asunto" name="asunto" required><option value="">Selecciona un área</option><option>Inscripciones y nuevo ingreso</option><option>Control Escolar y constancias</option><option>Talleres tecnológicos</option><option>Trabajo Social y becas</option><option>Dirección u otro asunto</option></select></div>
+      <div class="todo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required placeholder="Si ya eres parte de la escuela, indica grado, grupo y turno"></textarea></div>
+      <div class="todo" id="respuesta" role="status" hidden></div>
+      <div class="todo"><button class="boton uno" type="submit">Preparar correo</button></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer class="pie"><div class="marco">
+  <div class="pie-col">
+    <div><h2>Escuela Secundaria Técnica Nº 4</h2><p>Institución pública dedicada a la formación académica, tecnológica y cívica de la juventud mexicana.</p></div>
+    <div><h2>Navegación</h2><ul><li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#talleres">Talleres</a></li><li><a href="#avisos">Avisos</a></li><li><a href="#tramites">Trámites</a></li></ul></div>
+    <div><h2>Enlaces educativos</h2><ul><li><a href="https://www.gob.mx/sep" target="_blank" rel="noopener noreferrer">Secretaría de Educación Pública</a></li><li><a href="https://libros.conaliteg.gob.mx/" target="_blank" rel="noopener noreferrer">Libros de texto gratuitos</a></li><li><a href="https://www.gob.mx/becasbenitojuarez" target="_blank" rel="noopener noreferrer">Becas para el Bienestar</a></li><li><a href="https://www.facebook.com/p/Secundaria-T%C3%A9cnica-N%C2%BA-4-61577157337315/" target="_blank" rel="noopener noreferrer">Facebook de la escuela</a></li></ul></div>
+    <div><h2>Privacidad</h2><p>Protegemos tus datos personales conforme a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados.</p><button type="button" id="abrir-aviso">Leer el aviso de privacidad</button></div>
+  </div>
+  <p class="legal">© <span id="anio"></span> Escuela Secundaria Técnica Nº 4</p>
+</div></footer>
+
+<dialog id="aviso-privacidad" aria-labelledby="aviso-t"><h2 id="aviso-t">Aviso de privacidad simplificado</h2>
+  <p>La Escuela Secundaria Técnica Nº 4 es responsable del tratamiento de los datos personales que nos proporcione a través de este portal informativo y formulario de contacto.</p>
+  <p>Sus datos serán utilizados exclusivamente para dar seguimiento a solicitudes de información escolar, orientación sobre trámites de inscripción, constancias y atención a madres, padres de familia o tutores. No se realizarán transferencias de datos personales salvo aquellas requeridas por autoridades educativas competentes.</p>
+  <form method="dialog" style="display:block;padding:0;border:0"><button class="boton uno chico">Cerrar</button></form>
+</dialog>
+
+<script>
+const CORREO = 'contacto@sectec4.edu.mx';
+const $ = (s) => document.querySelector(s);
+$('#anio').textContent = new Date().getFullYear();
+
+// Menú móvil
+const menu = $('.menu'), nav = $('#nav');
+const abrirMenu = (abierto) => {
+  nav.classList.toggle('abierto', abierto);
+  menu.setAttribute('aria-expanded', abierto);
+  menu.textContent = abierto ? 'Cerrar' : 'Menú';
+};
+menu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abierto')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
+
+// Filtros de talleres y avisos: la cota del título muestra cuántos quedan
+document.querySelectorAll('[data-filtra]').forEach((grupo) => {
+  const seccion = document.getElementById(grupo.dataset.filtra);
+  const cota = seccion.querySelector('[data-cuenta]');
+  const [uno, varios] = cota.dataset.cuenta.split(',');
+  grupo.addEventListener('click', (e) => {
+    const boton = e.target.closest('button');
+    if (!boton) return;
+    const f = boton.dataset.f;
+    grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === boton));
+    let n = 0;
+    seccion.querySelectorAll('[data-cat]').forEach((el) => {
+      el.hidden = f !== 'todos' && !el.dataset.cat.split(' ').includes(f);
+      if (!el.hidden) n++;
+    });
+    cota.textContent = `${n} ${n === 1 ? uno : varios}`;
+    seccion.querySelector('.tablero')?.classList.toggle('filtrado', f !== 'todos');
+  });
+});
+
+// El formulario prepara un correo; no hay servidor que reciba mensajes
+const formulario = $('#formulario'), respuesta = $('#respuesta');
+const responder = (texto, error) => {
+  respuesta.textContent = texto;
+  respuesta.classList.toggle('error', error);
+  respuesta.hidden = false;
+};
+formulario.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const campos = [...formulario.querySelectorAll('input,select,textarea')];
+  campos.forEach((c) => { c.value = c.value.trim(); c.setAttribute('aria-invalid', !c.checkValidity()); });
+  const malo = campos.find((c) => !c.checkValidity());
+  if (malo) {
+    responder(malo.validity.typeMismatch ? 'Escribe un correo válido, como nombre@correo.com' : 'Completa los campos marcados', true);
+    malo.focus();
+    return;
+  }
+  const d = Object.fromEntries(new FormData(formulario));
+  const cuerpo = [d.mensaje, '', d.nombre, d.correo, d.telefono].filter((x, i) => i === 1 || x).join('\r\n');
+  location.href = `mailto:${CORREO}?subject=${encodeURIComponent(d.asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  responder(`Tu mensaje aún no se ha enviado. Envíalo desde la aplicación de correo que se abrió. Si no se abrió ninguna, escribe a ${CORREO}`, false);
+});
+
+// Aviso de privacidad
+const aviso = $('#aviso-privacidad');
+$('#abrir-aviso').addEventListener('click', () => aviso.showModal());
+aviso.addEventListener('click', (e) => { if (e.target === aviso) aviso.close(); });
+</script>
+</body>
+</html>
